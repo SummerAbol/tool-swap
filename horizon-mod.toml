@@ -1,0 +1,11 @@
+id = "my_tool_swap"
+name = "My Tool Swap"
+version = "2.0.0"
+description = "Picks the right hotbar tool while you mine or fight. Changed from ToolSwap by MelanX (Apache 2.0)."
+authors = ["MelanX", "Me"]
+license = "Apache-2.0"
+api = "0.1"
+side = "client"
+capabilities = ["game-read", "input", "ui", "storage", "chat"]
+experimental = ["input", "ui"]
+minecraft = "26.3"
