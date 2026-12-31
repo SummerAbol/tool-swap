@@ -1,0 +1,28 @@
+name: Build mod
+on:
+  push:
+  workflow_dispatch:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - name: Install the mod tool
+        run: |
+          git clone --depth 1 https://github.com/WandersTest3/Pojarush_Test3 "$RUNNER_TEMP/launcher"
+          cargo install --path "$RUNNER_TEMP/launcher/horizon/crates/cargo-horizon-mod"
+      - run: cargo horizon-mod build
+      - run: cargo horizon-mod check target/horizon-mod/my_tool_swap.hmod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my_tool_swap
+          path: target/horizon-mod/my_tool_swap.hmod
+      - if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" target/horizon-mod/my_tool_swap.hmod
+        env:
+          GH_TOKEN: ${{ github.token }}
